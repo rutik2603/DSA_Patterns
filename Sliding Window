@@ -1,0 +1,177 @@
+DSA PATTERN 05: SLIDING WINDOW
+Topics: Arrays and Strings
+Difficulty: Easy to Medium
+
+1. What Is Sliding Window?
+Sliding Window is used to process contiguous elements efficiently.
+
+Instead of calculating every subarray or substring from scratch, we maintain information about the current window.
+
+Main Goal
+Avoid repeated calculations.
+
+Important Word
+Contiguous: Elements must be next to each other.
+
+Example:
+
+[2, 1, 5] is a contiguous subarray of [2, 1, 5, 1, 3].
+
+2. When Should I Think of Sliding Window?
+Look for:
+
+Consecutive elements.
+Contiguous subarray.
+Contiguous substring.
+Maximum sum of K elements.
+Longest substring satisfying a condition.
+Shortest subarray satisfying a condition.
+At most K distinct elements.
+Recognition Question
+"Can I update the result by adding a new element and removing an old one instead of recalculating everything?"
+
+3. Type 1: Fixed-Size Sliding Window
+Representative Problem
+Maximum Sum Subarray of Size K
+
+Input:
+
+arr = [2, 1, 5, 1, 3, 2]
+
+k = 3
+
+Expected Output: 9
+
+Brute-Force Thinking
+Calculate the sum of every group of 3 consecutive elements.
+
+Optimal Thinking
+Calculate the sum of the first K elements.
+Move the window one position.
+Subtract the element leaving the window.
+Add the element entering the window.
+Update the maximum sum.
+Dry Run
+Window	Sum	Maximum
+[2,1,5]	8	8
+[1,5,1]	7	8
+[5,1,3]	9	9
+[1,3,2]	6	9
+Answer: 9
+
+Why Does This Work?
+Two consecutive windows share most of their elements.
+
+Only one element leaves and one enters.
+
+Therefore, we don't need to calculate the entire sum again.
+
+Complexity
+Brute Force: O(n × k)
+
+Sliding Window: O(n)
+
+Space: O(1)
+
+Memory Trick
+Remove Left → Add Right → Update Answer
+
+4. Type 2: Variable-Size Sliding Window
+Representative Problem
+LeetCode #3: Longest Substring Without Repeating Characters
+
+Input:
+
+s = "abcabcbb"
+
+Expected Output: 3
+
+What Are We Finding?
+The longest contiguous substring containing no repeated characters.
+
+Core Idea
+Use two pointers:
+
+Left: Beginning of window.
+Right: End of window.
+Maintain a set of characters currently inside the window.
+
+Main Steps
+Expand right to include a new character.
+Check whether the character already exists in the window.
+If a duplicate exists, move left and remove characters until the duplicate is eliminated.
+Add the new character.
+Update the maximum window length.
+Dry Run
+New Character	Valid Window	Length	Maximum
+a	a	1	1
+b	ab	2	2
+c	abc	3	3
+a	bca	3	3
+b	cab	3	3
+c	abc	3	3
+b	cb	2	3
+b	b	1	3
+Answer: 3
+
+Why Does This Work?
+We maintain a window containing only unique characters.
+
+Whenever the window becomes invalid, we remove characters from the left until it becomes valid again.
+
+Each character enters and leaves the window at most once.
+
+Complexity
+Time: O(n) average
+
+Space: O(n), or O(1) for a fixed-size character alphabet.
+
+5. Fixed vs Variable Window
+Fixed Window	Variable Window
+Window size stays constant	Window size changes
+Example: Maximum sum of K elements	Example: Longest unique substring
+Remove one and add one	Expand and shrink
+Usually maintains running sum	Often maintains HashMap or HashSet
+6. How to Recognize Sliding Window
+Ask:
+
+Does the problem involve contiguous elements?
+Is there a fixed window size?
+Am I looking for a maximum or minimum?
+Can I update the current window efficiently?
+What makes the window valid?
+When should the left pointer move?
+7. Common Mistakes
+Confusing subarray with subsequence.
+Forgetting to remove elements when the window moves.
+Updating the answer before making the window valid.
+Shrinking only once when repeated shrinking is needed.
+Incorrect window length.
+Assuming variable sliding window always works for sum problems containing negative numbers.
+8. Important LeetCode Problems
+Fixed Window
+#643 Maximum Average Subarray I
+#567 Permutation in String
+Variable Window
+#3 Longest Substring Without Repeating Characters
+#209 Minimum Size Subarray Sum
+#424 Longest Repeating Character Replacement
+#76 Minimum Window Substring
+9. Interview Thinking Process
+Identify whether the problem is about contiguous elements.
+Decide whether the window size is fixed or variable.
+Determine what information must be maintained.
+Identify when the window becomes invalid.
+Decide when to expand or shrink.
+Update the answer at the correct moment.
+Analyze how many times each pointer moves.
+10. Five-Minute Revision Summary
+Fixed Window: Maintain exactly K elements.
+
+Variable Window: Expand and shrink according to a condition.
+
+Typical Time: O(n), when each pointer moves forward at most n times.
+
+Golden Rule
+
+Don't recalculate an entire window when you can update its state using the elements entering and leaving.
