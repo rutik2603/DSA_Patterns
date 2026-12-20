@@ -1,0 +1,202 @@
+DSA PATTERN 06: PREFIX SUM
+Topic: Arrays
+Difficulty: Easy to Medium
+
+1. What Is Prefix Sum?
+Prefix Sum is a technique that stores cumulative sums of array elements.
+
+Instead of repeatedly calculating sums for different ranges, we precompute cumulative values.
+
+Main Goal
+Answer repeated range-sum queries efficiently.
+
+2. When Should I Think of Prefix Sum?
+Look for:
+
+Sum between two indexes.
+Multiple range-sum queries.
+Subarray Sum Equals K.
+Count subarrays with a target sum.
+Repeated cumulative calculations.
+Recognition Question
+"Am I repeatedly calculating sums of overlapping array ranges?"
+
+If yes, consider Prefix Sum.
+
+3. Type 1: Basic Prefix Sum
+Representative Problem
+Range Sum Query
+
+Input:
+
+arr = [2, 4, 6, 8, 10]
+
+Find the sum from index 1 to index 3.
+
+Expected Output: 18
+
+Brute-Force Thinking
+Add the elements from index 1 through index 3.
+
+4 + 6 + 8 = 18
+
+Optimal Thinking
+Create a prefix array storing cumulative sums.
+
+Use a prefix array of length n + 1.
+
+The first prefix value is zero.
+
+Dry Run
+Element	Running Sum
+Start	0
+2	2
+4	6
+6	12
+8	20
+10	30
+Prefix array:
+
+[0, 2, 6, 12, 20, 30]
+
+Range Sum Formula
+Sum(left, right) = prefix[right + 1] − prefix[left]
+
+For indexes 1 through 3:
+
+prefix[4] − prefix[1]
+
+20 − 2 = 18
+
+Answer: 18
+
+Why Does This Work?
+The cumulative sum up to the right boundary contains the required range plus all earlier elements.
+
+Subtracting the cumulative sum before the left boundary removes those earlier elements.
+
+Complexity
+Preprocessing: O(n)
+
+Each Range Query: O(1)
+
+Extra Space: O(n)
+
+4. Type 2: Prefix Sum + HashMap
+Representative Problem
+LeetCode #560: Subarray Sum Equals K
+
+Input:
+
+nums = [1, 2, 3]
+
+k = 3
+
+Expected Output: 2
+
+Valid Subarrays
+[1, 2] → Sum 3
+
+[3] → Sum 3
+
+Total = 2
+
+Brute-Force Thinking
+For each starting index, calculate the sums of subarrays ending at subsequent positions.
+
+Count whenever the sum equals K.
+
+Time: O(n²)
+
+Space: O(1)
+
+Optimal Thinking
+Maintain a running prefix sum.
+
+Suppose:
+
+currentSum = Sum of elements processed so far.
+
+We need a previous prefix sum satisfying:
+
+currentSum − previousSum = K
+
+Therefore:
+
+previousSum = currentSum − K
+
+Store frequencies of previously encountered prefix sums in a HashMap.
+
+Important Initialization
+Before traversal:
+
+Prefix sum 0 has frequency 1.
+
+This allows us to count subarrays beginning at index 0.
+
+Dry Run
+Current Element	Running Sum	Needed Previous Sum	Matches
+1	1	-2	0
+2	3	0	1
+3	6	3	1
+Total matches:
+
+1 + 1 = 2
+
+Answer: 2
+
+Why Does This Work?
+The difference between two prefix sums equals the sum of the elements between their positions.
+
+The HashMap stores how many previous prefix sums can form the required difference.
+
+Complexity
+Time: O(n) average
+
+Extra Space: O(n)
+
+5. Prefix Sum vs Sliding Window
+Prefix Sum	Sliding Window
+Uses cumulative sums	Maintains a moving range
+Useful for range queries	Useful for contiguous-window problems
+Works with negative numbers	Some sum-based sliding windows require nonnegative values
+Often combines with HashMap	Often combines with HashSet or HashMap
+6. Common Mistakes
+Incorrect prefix indexes.
+Forgetting to initialize prefix sum zero.
+Updating the HashMap before checking for previous matching sums.
+Confusing subarray with subsequence.
+Using int when cumulative sums may overflow.
+Assuming Sliding Window always works with negative numbers.
+7. Important LeetCode Problems
+#303 Range Sum Query - Immutable
+#560 Subarray Sum Equals K
+#724 Find Pivot Index
+#525 Contiguous Array
+#238 Product of Array Except Self (related prefix/suffix accumulation)
+8. Interview Thinking Process
+Check whether the problem involves contiguous sums.
+Determine whether there are repeated range queries.
+Consider building cumulative sums.
+Decide whether a prefix array or running sum is sufficient.
+If counting subarrays, check whether a HashMap of prefix frequencies can help.
+Verify index boundaries.
+Consider integer overflow.
+9. Five-Minute Revision Summary
+Basic Prefix Sum: Store cumulative sums for fast range queries.
+
+Prefix Sum + HashMap: Find previous prefix sums whose difference equals the target.
+
+Important Formulas
+Range Sum:
+
+prefix[right + 1] − prefix[left]
+
+Subarray Sum:
+
+currentSum − previousSum = target
+
+Golden Rule
+
+If a problem repeatedly asks for sums of contiguous ranges, consider Prefix Sum before recalculating those sums.
+
