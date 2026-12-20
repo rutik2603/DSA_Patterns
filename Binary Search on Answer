@@ -1,0 +1,267 @@
+DSA PATTERN 04: BINARY SEARCH ON ANSWER
+Topic: Optimization Problems
+Difficulty: Easy to Medium
+
+1. What Is Binary Search on Answer?
+Binary Search on Answer is used when we search for the best possible answer instead of searching for an element in an array.
+
+The answer might represent:
+
+Speed
+Capacity
+Time
+Number of days
+Minimum or maximum feasible value
+Main Goal
+Find the smallest or greatest valid answer efficiently.
+
+2. When Should I Recognize This Pattern?
+Look for questions containing:
+
+Minimum possible speed.
+Minimum capacity.
+Maximum possible value.
+Complete work within given hours.
+Complete tasks within given days.
+Find the smallest value satisfying a condition.
+Recognition Question
+"Can I check whether a particular answer works, and does validity change in only one direction?"
+
+If yes, consider Binary Search on Answer.
+
+3. Most Important Concept: Monotonicity
+A condition is monotonic when its validity changes in one direction.
+
+For example:
+
+Invalid → Invalid → Invalid → Valid → Valid
+
+Or:
+
+Valid → Valid → Valid → Invalid → Invalid
+
+Binary Search works because we can eliminate a whole range of impossible answers.
+
+4. Type 1: Greatest Valid Answer
+Representative Problem: LeetCode #69 Sqrt(x)
+Input:
+
+n = 50
+
+Expected Output: 7
+
+What Are We Finding?
+The greatest integer whose square is ≤ 50.
+
+Example
+7 × 7 = 49
+
+8 × 8 = 64
+
+Therefore, the answer is 7.
+
+Search Range
+left = 0
+
+right = n
+
+Decision Rules
+If mid² ≤ n:
+
+Mid is valid.
+Save it.
+Search right for a larger valid answer.
+If mid² > n:
+
+Mid is too large.
+Search left.
+Dry Run
+Left	Right	Mid	Mid²	Action
+0	50	25	625	Search left
+0	24	12	144	Search left
+0	11	5	25	Save 5, search right
+6	11	8	64	Search left
+6	7	6	36	Save 6, search right
+7	7	7	49	Save 7
+Answer: 7
+
+Important Java Mistake
+Multiplying two large integers can overflow.
+
+Use a wider numeric type for the square calculation.
+
+Complexity
+Brute Force: O(√n)
+Binary Search: O(log n)
+Space: O(1)
+
+5. Type 2: Smallest Valid Answer
+Representative Problem: LeetCode #875 Koko Eating Bananas
+Input:
+
+piles = [3, 6, 7, 11]
+
+h = 8
+
+Expected Output: 4
+
+Problem Meaning
+Koko has separate piles of bananas.
+
+She eats at a fixed speed measured in bananas per hour.
+
+She can eat from only one pile during each hour.
+
+Find the minimum speed needed to finish all piles within h hours.
+
+Important Formula
+Hours required for one pile:
+
+ceil(pile size / eating speed)
+
+Example
+Pile = 7
+
+Speed = 4
+
+7 / 4 = 1.75
+
+Rounded up = 2 hours.
+
+Search Boundaries
+left = 1
+
+right = maximum pile size
+
+Decision Rules
+If total required hours ≤ h:
+
+Speed works.
+Save the speed.
+Search left for a smaller valid speed.
+If total required hours > h:
+
+Speed is too slow.
+Search right for a faster speed.
+Binary Search Dry Run
+Input:
+
+piles = [3, 6, 7, 11]
+
+h = 8
+
+Left	Right	Mid Speed	Hours	Decision
+1	11	6	6	Valid, save 6, search left
+1	5	3	10	Invalid, search right
+4	5	4	8	Valid, save 4, search left
+The search ends.
+
+Minimum speed = 4
+
+Complexity
+Let:
+
+n = Number of piles
+
+M = Maximum pile size
+
+Brute Force: O(n × M)
+
+Binary Search: O(n log M)
+
+Space: O(1)
+
+6. Type 3: Minimum Shipping Capacity
+Representative Problem: LeetCode #1011
+Input:
+
+weights = [1, 2, 3, 4, 5]
+
+days = 3
+
+Expected Output: 6
+
+Problem Meaning
+Packages must be shipped in their original order.
+
+The ship can carry packages up to a fixed capacity each day.
+
+Find the minimum capacity needed to ship all packages within the given days.
+
+Search Boundaries
+left = maximum package weight
+
+right = sum of all package weights
+
+Why?
+The ship must carry the heaviest package.
+
+If capacity equals the total weight, all packages can be shipped in one day.
+
+Decision Rules
+If required days ≤ allowed days:
+
+Capacity works.
+Save it.
+Search left for a smaller capacity.
+If required days > allowed days:
+
+Capacity is too small.
+Search right.
+Important Observation
+For every candidate capacity, traverse the packages in their original order and calculate how many days are required.
+
+Complexity
+Let:
+
+n = Number of packages
+
+S = Sum of weights
+
+M = Maximum package weight
+
+Brute Force: O(n × (S − M + 1))
+
+Binary Search: O(n log(S − M + 1))
+
+Space: O(1)
+
+7. General Thinking Process
+For every Binary Search on Answer problem:
+
+Understand what the answer represents.
+Find the minimum possible answer.
+Find the maximum possible answer.
+Calculate the middle candidate.
+Check whether that candidate is valid.
+Decide whether we need a smaller or larger answer.
+Eliminate half the candidate range.
+Continue until the best valid answer is found.
+8. Common Mistakes
+Confusing mid with an array index.
+Choosing incorrect search boundaries.
+Starting eating speed at zero.
+Incorrect rounding of hours.
+Forgetting to reset total hours for every speed.
+Modifying the available hours instead of the search boundary.
+Integer overflow.
+Searching right after finding a valid minimum candidate.
+Forgetting to prove monotonicity.
+9. Important LeetCode Problems
+#69 Sqrt(x)
+#875 Koko Eating Bananas
+#1011 Capacity to Ship Packages Within D Days
+#1283 Find Smallest Divisor Given a Threshold
+#1482 Minimum Number of Days to Make m Bouquets
+10. Five-Minute Revision Summary
+Binary Search on Answer: Search possible answer values.
+
+Greatest Valid Answer: Valid → Save → Search right.
+
+Smallest Valid Answer: Valid → Save → Search left.
+
+Invalid Candidate: Move toward the range where valid answers may exist.
+
+Golden Rule
+
+Find the answer range, prove monotonicity, and understand what makes a candidate valid before writing Binary Search.
