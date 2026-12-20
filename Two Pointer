@@ -1,1 +1,248 @@
+DSA Pattern Notes: Two Pointers (Java)
 
+1. What Is the Two Pointers Pattern?
+Two Pointers is a technique where we use two indices or references to traverse an array or string efficiently.
+
+Instead of using nested loops, we move pointers based on certain conditions.
+
+Main goal: Reduce time complexity, often from O(n²) to O(n).
+
+Example
+Array: [1, 2, 3, 4, 5]
+
+We can use:
+
+left = 0 pointing to 1
+right = 4 pointing to 5
+Depending on the problem, we move either pointer or both.
+
+2. Types of Two Pointers
+Type 1: Opposite Direction
+One pointer starts at the beginning, and the other starts at the end.
+
+Initial positions:
+
+left = 0
+right = n - 1
+Movement:
+
+Move left forward: left++
+Move right backward: right--
+Common problems:
+
+Two Sum II (Sorted Array)
+Valid Palindrome
+Reverse String
+Container With Most Water
+Example: Two Sum in Sorted Array
+Input: [1, 2, 4, 6, 8, 9]
+
+Target = 10
+
+We need to find two numbers whose sum is 10.
+
+Dry Run:
+
+Left	Right	Sum	Action
+1	9	10	Target found
+Suppose the target were 12:
+
+Left	Right	Sum	Action
+1	9	10	Increase left
+2	9	11	Increase left
+4	9	13	Decrease right
+4	8	12	Target found
+Important logic:
+
+If sum < target, increase the left pointer.
+
+If sum > target, decrease the right pointer.
+
+If sum == target, the pair is found.
+
+Why does this work?
+
+Because the array is sorted.
+
+Moving left increases the sum, while moving right decreases it.
+
+Complexity:
+
+Time: O(n)
+Space: O(1)
+Type 2: Same Direction (Slow and Fast)
+Both pointers start near the beginning and move forward.
+
+Usually:
+
+Slow pointer tracks the position where the next valid element belongs.
+Fast pointer scans the array.
+Common problems:
+
+Remove Duplicates from Sorted Array
+Remove Element
+Move Zeroes
+String Compression
+Example: Remove Duplicates from Sorted Array
+Input: [1, 1, 2, 2, 3]
+
+Expected unique elements: [1, 2, 3]
+
+Pointer initialization:
+
+slow = 0, fast = 1
+
+Dry Run:
+
+Slow	Fast	Comparison	Action
+0	1	1 == 1	Skip
+0	2	1 != 2	slow++, copy 2
+1	3	2 == 2	Skip
+1	4	2 != 3	slow++, copy 3
+Final array starts with:
+
+[1, 2, 3, ...]
+
+Number of unique elements = slow + 1 = 3
+
+Important logic:
+
+Fast pointer checks every element.
+Slow pointer maintains the unique portion.
+When a new unique element is found, move slow and update the array.
+Complexity:
+
+Time: O(n)
+Space: O(1)
+Type 3: Sliding Window (Related Two Pointers Pattern)
+Both pointers move forward while maintaining a valid window.
+
+Usually:
+
+left represents the window's beginning.
+right represents the window's end.
+Common problems:
+
+Longest Substring Without Repeating Characters
+Maximum Sum Subarray of Size K
+Minimum Size Subarray Sum
+Example: Maximum Sum of K Consecutive Elements
+Input: [2, 1, 5, 1, 3, 2]
+
+K = 3
+
+Windows:
+
+[2, 1, 5] → 8
+[1, 5, 1] → 7
+[5, 1, 3] → 9
+[1, 3, 2] → 6
+Answer: 9
+
+Instead of calculating every window's sum from scratch:
+
+Calculate the first window sum.
+Remove the element leaving the window.
+Add the element entering the window.
+Update the maximum sum.
+Complexity:
+
+Time: O(n)
+Space: O(1)
+Sliding Window is usually studied as a separate DSA pattern, although it uses two boundaries.
+
+3. How to Identify Two Pointers Problems
+Look for these clues:
+
+Problem Statement	Possible Pattern
+Find a pair in a sorted array	Opposite pointers
+Reverse an array or string	Opposite pointers
+Check palindrome	Opposite pointers
+Remove duplicates in-place	Slow and fast
+Remove specific elements	Slow and fast
+Move zeroes	Slow and fast
+Find longest valid substring	Sliding window
+Find maximum sum of consecutive K elements	Sliding window
+Important: Two Pointers is not always the best approach.
+
+For example, Two Sum on an unsorted array can use a HashMap to achieve O(n) time while preserving original indices.
+
+4. Most Important Pointer Movement Rules
+Opposite Direction
+Use when:
+
+The array is sorted and you need a pair.
+You need to compare elements from both ends.
+Movement:
+
+Increase left when a larger value or sum is needed.
+Decrease right when a smaller value or sum is needed.
+These sum rules specifically apply to sorted arrays.
+
+Same Direction
+Use when:
+
+You need to modify an array in-place.
+You need to filter or rearrange elements.
+Movement:
+
+Fast pointer examines elements.
+Slow pointer tracks the next valid position.
+Sliding Window
+Use when:
+
+The problem involves contiguous elements.
+You need a longest, shortest, or fixed-size subarray or substring.
+Movement:
+
+Right expands the window.
+Left shrinks the window when required.
+5. Two Pointers vs Brute Force
+Feature	Brute Force	Two Pointers
+Approach	Often nested loops	Coordinated pointer movement
+Typical time	O(n²)	O(n)
+Extra space	Depends on solution	Often O(1)
+Main advantage	Simple to understand	Avoids unnecessary comparisons
+Note: Two Pointers does not automatically guarantee O(n). Complexity depends on how pointers move.
+
+6. Important LeetCode Problems
+Beginner
+#125 Valid Palindrome
+#344 Reverse String
+#26 Remove Duplicates from Sorted Array
+#27 Remove Element
+#283 Move Zeroes
+Intermediate
+#167 Two Sum II
+#11 Container With Most Water
+#15 3Sum
+#75 Sort Colors
+Related Sliding Window Practice
+#3 Longest Substring Without Repeating Characters
+#209 Minimum Size Subarray Sum
+7. Common Mistakes
+Using opposite pointers for an unsorted Two Sum problem without considering index preservation.
+Forgetting to move a pointer, causing an infinite loop.
+Accessing invalid indices when the array is empty.
+Returning the wrong count after in-place modification.
+Confusing a subsequence with a contiguous subarray.
+Assuming every Two Pointers problem has O(1) space.
+8. Quick Revision Checklist
+Before solving a problem, ask:
+
+Is the array sorted?
+Am I searching for a pair?
+Am I comparing elements from both ends?
+Do I need to modify the array in-place?
+Do I need to track valid and invalid elements?
+Does the problem involve a contiguous window?
+What condition determines which pointer moves?
+Will every pointer eventually reach a stopping condition?
+9. Final Revision Summary
+Remember these three rules:
+
+Opposite Pointers: Start at both ends and move inward.
+
+Slow and Fast Pointers: One scans while the other tracks valid positions.
+
+Sliding Window: Expand and shrink a contiguous range.
