@@ -1,0 +1,247 @@
+DSA PATTERN 02: HASHING
+Topics: Arrays and Strings
+Java Collections: HashMap and HashSet
+Difficulty: Easy to Medium
+
+1. What Is Hashing?
+Hashing is a technique used to store information so that we can find or check it efficiently.
+
+Instead of repeatedly searching through an array, we store useful information in a HashMap or HashSet.
+
+Main Idea
+Remember information that has already been processed so we don't need to search for it again.
+
+Two Important Java Collections
+HashMap
+
+Stores key-value pairs.
+Example: Character → Frequency
+Example: Number → Index
+HashSet
+
+Stores unique elements.
+Used to check whether an element has already appeared.
+HashMap and HashSet operations such as lookup and insertion typically take O(1) average time.
+
+2. When Should I Think of Hashing?
+Look for these signals:
+
+Find duplicate elements.
+Count character frequencies.
+Find a pair with a given sum.
+Check whether an element already exists.
+Find the first unique character.
+Compare frequencies between two strings.
+Track previously visited elements.
+Recognition Question:
+
+"Am I repeatedly searching for something I've already encountered?"
+
+If yes, consider HashMap or HashSet.
+
+3. Type 1: Complement Lookup Using HashMap
+Representative Problem: LeetCode #1 - Two Sum
+Input:
+
+nums = [2, 7, 11, 15]
+
+target = 9
+
+Expected Output: [0, 1]
+
+Brute-Force Thinking
+Check every possible pair.
+
+For each element, compare it with the remaining elements.
+
+If their sum equals the target, return their indices.
+
+Time: O(n²)
+Space: O(1)
+
+Optimal Thinking
+Instead of searching for the second number repeatedly, calculate which number is needed.
+
+Formula:
+
+needed = target - current element
+
+Use HashMap to store:
+
+Number → Index
+
+Dry Run
+Index	Current	Needed	Map Before Check	Action
+0	2	7	Empty	Store 2 → 0
+1	7	2	{2=0}	Return [0,1]
+Why Does This Work?
+At every index, the HashMap contains previously visited elements.
+
+If the required complement exists, we have found two different positions whose values add up to the target.
+
+Complexity
+Time: O(n) average
+Space: O(n)
+
+Important Mistake
+Check whether the complement exists before adding the current element.
+
+Otherwise, you might accidentally use the same element twice.
+
+Memory Trick
+Target − Current = Needed
+
+4. Type 2: Frequency Counting Using HashMap
+Representative Problem: LeetCode #242 - Valid Anagram
+Input:
+
+s1 = "aab"
+
+s2 = "aba"
+
+Expected Output: true
+
+What Is an Anagram?
+Two strings are anagrams when they contain exactly the same characters with the same frequencies.
+
+Character order can be different.
+
+Brute-Force Thinking
+For every character in the first string:
+
+Count its frequency in the first string.
+Count its frequency in the second string.
+Compare both counts.
+Time: O(n²)
+Space: O(1)
+
+Optimal Thinking
+Check whether both strings have equal lengths.
+Count characters from the first string using HashMap.
+Traverse the second string and decrease the corresponding frequencies.
+If a character is missing, return false.
+Finally, check whether every frequency is zero.
+Dry Run
+Initially, after processing "aab":
+
+Character	Frequency
+a	2
+b	1
+Now process "aba":
+
+Character Processed	Frequency of a	Frequency of b
+a	1	1
+b	1	0
+a	0	0
+All frequencies become zero.
+
+Answer: true
+
+Why Does This Work?
+Every occurrence in the first string must have a matching occurrence in the second string.
+
+Decreasing frequencies removes those matches.
+
+If every frequency becomes zero, all characters have been matched.
+
+Complexity
+Time: O(n) average
+Space: O(n)
+
+Memory Trick
+Count → Decrease → Verify Zero
+
+5. Type 3: HashSet Lookup
+Representative Problem: LeetCode #217 - Contains Duplicate
+Input:
+
+nums = [1, 2, 3, 1]
+
+Expected Output: true
+
+Brute-Force Thinking
+Compare every element with the other elements.
+
+If two equal elements are found at different indexes, return true.
+
+Time: O(n²)
+Space: O(1)
+
+Optimal Thinking
+Maintain a HashSet containing previously visited numbers.
+
+For each number:
+
+Check whether it already exists in the set.
+If yes, a duplicate exists.
+Otherwise, add it to the set.
+If traversal finishes without finding duplicates, return false.
+Dry Run
+Element	Set Before Check	Action
+1	{}	Add 1
+2	{1}	Add 2
+3	{1,2}	Add 3
+1	{1,2,3}	Duplicate found
+Answer: true
+
+Complexity
+Time: O(n) average
+Space: O(n)
+
+Memory Trick
+Seen Before? → HashSet
+
+6. HashMap vs HashSet
+HashMap	HashSet
+Stores key-value pairs	Stores unique elements
+Useful for frequency counting	Useful for duplicate detection
+Can store number and index	Can track visited numbers
+Example: Two Sum	Example: Contains Duplicate
+Important Difference
+Use HashMap when you need additional information about an element.
+
+Use HashSet when you only need to know whether an element exists.
+
+7. Common Mistakes
+Forgetting to update frequencies.
+Checking only character existence instead of frequency.
+Assuming HashMap maintains insertion order.
+Adding an element before checking its complement in Two Sum.
+Printing duplicate characters multiple times.
+Forgetting to traverse the original string when finding the first unique character.
+Assuming HashSet iteration preserves original order.
+8. Important LeetCode Problems
+Complement Lookup
+#1 Two Sum
+#167 Two Sum II (also solvable using Two Pointers)
+Frequency Counting
+#242 Valid Anagram
+#387 First Unique Character in a String
+#49 Group Anagrams
+HashSet Lookup
+#217 Contains Duplicate
+#128 Longest Consecutive Sequence
+#349 Intersection of Two Arrays
+9. Interview Thinking Process
+When I see a new problem:
+
+Understand what information must be remembered.
+Ask whether repeated searching is happening.
+Decide whether I need a HashMap or HashSet.
+Identify what should be stored.
+Decide whether lookup should happen before or after insertion.
+Dry run using duplicates and missing values.
+Analyze time and space complexity.
+10. Five-Minute Revision Summary
+HashMap Complement: Find the number needed to reach the target.
+
+HashMap Frequency: Count how many times each element appears.
+
+HashSet Lookup: Check whether an element has appeared before.
+
+Typical Complexity: O(n) average time, O(n) space.
+
+Golden Rule
+When repeated searching is the bottleneck, consider storing previously seen information using hashing.
+
+
